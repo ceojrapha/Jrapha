@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head>
+<script>try{if(new URLSearchParams(location.search).get("order")==="thanks")localStorage.setItem("jr-bag","[]")}catch(e){}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -561,7 +562,8 @@ img.fly.cut{object-fit:contain;-webkit-mask-image:none;mask-image:none}
   <h2>Your Bag <button id="bagClose" aria-label="Close">&times;</button></h2>
   <div class="items" id="items"></div>
   <div class="total"><span>Subtotal</span><span id="total">£0</span></div>
-  <button class="btn dark" disabled>Checkout opens at launch</button>
+  <button class="btn dark" id="checkoutBtn">Checkout</button>
+  <p id="checkoutNote" style="font-size:12px;margin:10px 0 0;min-height:1em"></p>
   <p class="bag-trust">Sent within 24 hours (Mon–Fri) · Royal Mail Tracked · Gift-wrapped · 14-day returns · Secure payment by Stripe</p>
 </aside>
 
@@ -944,4 +946,28 @@ route();names();bagView();
 </defs></svg>
 </body>
 </html>
+
+<script>
+/* J. Rapha checkout: sends the bag to our checkout function, then opens Stripe. */
+(function(){
+  var CHECKOUT_API = window.JR_CHECKOUT_API || "https://jrapha.netlify.app/.netlify/functions/checkout";
+  var btn=document.getElementById("checkoutBtn"), note=document.getElementById("checkoutNote");
+  function getBag(){try{return JSON.parse(localStorage.getItem("jr-bag")||"[]")}catch(e){return []}}
+  var q=new URLSearchParams(location.search).get("order");
+  if(q==="thanks"){var d=document.createElement("div");d.setAttribute("role","status");
+    d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#30291F;color:#FBF9F5;padding:16px 22px;font:14px/1.4 Jost,sans-serif;z-index:9999;max-width:90vw;text-align:center";
+    d.textContent="Thank you! Your J. Rapha order is confirmed. A receipt is on its way to your email.";
+    document.body.appendChild(d);setTimeout(function(){d.remove()},9000);history.replaceState(null,"",location.pathname);}
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    var bag=getBag();
+    if(!bag.length){note.textContent="Your bag is empty.";return}
+    if(!CHECKOUT_API){note.textContent="Checkout opens very soon. Your bag is saved.";return}
+    btn.disabled=true;var old=btn.textContent;btn.textContent="Opening secure checkout…";note.textContent="";
+    fetch(CHECKOUT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:bag.map(function(b){return {id:b.id,size:b.size,qty:b.qty||1}})})})
+      .then(function(r){return r.json()}).then(function(d){if(d.url){location.href=d.url}else{throw new Error(d.error||"Checkout is unavailable")}})
+      .catch(function(e){note.textContent=e.message+". Please try again.";btn.disabled=false;btn.textContent=old});
+  });
+})();
+</script>
 </body></html>
