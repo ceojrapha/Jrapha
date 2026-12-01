@@ -1,2 +1,3 @@
-# Jrapha
-J. Rapha — handmade children's clothing. jrapha.co.uk
+# J. Rapha
+
+Handmade children's clothing — https://jrapha.co.uk
