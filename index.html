@@ -865,6 +865,7 @@ function grid(){
  $('#blueMore').hidden=view!=='home';
  $('#knitMore').hidden=view!=='home';
  document.querySelector('#knitroom .kr-head').hidden=view==='knit';
+ if(view==='knit')document.getElementById('knitroom').hidden=true;
 }
 function route(){
  const h=location.hash.slice(1);
