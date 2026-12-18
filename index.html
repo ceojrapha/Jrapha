@@ -609,7 +609,7 @@ const sizesFor=id=>{const s=STOCK[id]||{},k=Object.keys(s).filter(z=>s[z]>0);ret
 const soldOut=p=>!p.soon&&!sizesFor(p.id).length;
 const OOS=z=>`<button disabled aria-disabled="true" title="Out of stock" style="opacity:.42;text-decoration:line-through;cursor:not-allowed">${z}</button>`;
 /* 1 of 1 golden tickets: pieces with only one left, and its size. Delete a line to remove the badge. */
-const ONE={'lola':'4–5y','kate':'2–3y','penny':'2–3y','n-denim-2':'4–5y','n-cream-trousers':'8–10y','n-lime-trousers':'6–7y','rosey':'2–3y','jandra':'2–3y','phoebe':'12–18m','n-burgundy-flutter':'0–3m','teyanna':'6–7y','tilly':'6–12m','india':'0–3m','lemon':'2–3y','n-geo-1':'6–7y'};
+const ONE={'frida':'5–6y','rosa':'2–3y','clementine':'12–18m','lola':'4–5y','kate':'2–3y','penny':'2–3y','n-denim-2':'4–5y','n-cream-trousers':'8–10y','n-lime-trousers':'6–7y','rosey':'2–3y','jandra':'2–3y','phoebe':'12–18m','n-burgundy-flutter':'0–3m','teyanna':'6–7y','tilly':'6–12m','india':'0–3m','lemon':'2–3y','n-geo-1':'6–7y'};
 const TICKET='<div class="ticket" aria-label="One of one, rare find"><b>1 of 1</b><i>Rare find</i></div>';
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
