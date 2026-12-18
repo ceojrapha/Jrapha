@@ -999,6 +999,7 @@ try{(function(){
  window.open=function(id){
   var dl=document.getElementById('dlg');
   if((id==='nicolas'||id==='nicolas-short')&&dl&&dl.open)dl.close();
+  var stale=document.getElementById('jrSleeves');if(stale)stale.remove();
   o0(id);
   if(id!=='nicolas'&&id!=='nicolas-short')return;
   var d=document.getElementById('dSizes'),old=document.getElementById('jrSleeves');if(old)old.remove();
